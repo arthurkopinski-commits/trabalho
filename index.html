@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Faunadex - Coleção</title>
+    <style>
+        /* Estiliza o corpo todo do site (fundo) */
+        body {
+            background-color: #1a1a2e;
+            /* Fundo escuro imitando uma mesa de
+    jogo */
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            /* Centraliza a carta no meio da tela */
+            padding-top: 50px;
+        }
+
+        /* Transforma a caixa da carta numa moldura real */
+        .carta-container {
+            background-color: #16213e;
+            width: 300px;
+            /* Largura exata de uma carta de Pokémon/Magic */
+            border: 4px solid #e94560;
+            /* Borda vermelha brilhante */
+            border-radius: 15px;
+            /* Deixa as pontas arredondadas */
+            padding: 20px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.8);
+            /* Sombra 3D */
+            text-align: center;
+        }
+
+        /* Arruma a imagem da IA que estava gigante */
+        .carta-container img {
+            width: 100%;
+            /* A imagem nunca vai vazar para fora da moldura */
+            border-radius: 10px;
+        }
+
+        /* Estiliza os atributos */
+        ul {
+            list-style-type: none;
+            /* Remove as bolinhas da lista */
+            padding: 0;
+        }
+
+        .modal {
+
+            position: fixed;
+            width: 100%;
+            height:
+                100%;
+
+            background: rgba(0, 0, 0, 0.8);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* Desenhando a Carta - ATUALIZADO */
+            .carta {
+                /* Tira o background azul e coloca a imagem via URL! */
+                background-image: url('https://placebear.com/150/200');
+                background-size: cover;
+                /* Faz a foto preencher a carta toda */
+                background-position: center;
+
+                border: 2px solid #4CAF50;
+                border-radius: 8px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: transparent;
+                /* Esconde o texto provisório */
+                cursor: pointer;
+                transition: transform 0.2s;
+                /* Animação suave */
+            }
+
+            /* Efeito de Hover (passar o mouse) */
+            .carta:hover {
+                transform: scale(1.1);
+                /* A carta cresce um pouquinho! */
+                border-color: yellow;
+            }
+
+            /* Cartas do Inimigo puxam outra imagem */
+            .inimigo {
+                background-image: url('https://placebear.com/150/201');
+                border-color: #e94560;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="modal-lgpd" class="modal">
+
+        <div class="modal-conteudo">
+
+            <h2>Termos
+                de Privacidade</h2>
+
+            <p>Aceita cookies e uso de
+                dados?</p>
+
+            <button id="btn-aceitar">Aceitar
+                e Jogar</button>
+
+        </div>
+
+    </div>
+
+    <!-- A DIV é como uma caixa de papelão invisível que guarda a nossa
+carta -->
+    <div class="carta-container">
+        <!-- O cabeçalho da carta com o nome e raridade -->
+        <h2>Curupira Guardião</h2>
+        <p>Raridade: Épica</p>
+        <!-- A imagem gerada pela IA no Bloco 2 -->
+        <!-- O atributo src diz ONDE o arquivo da imagem está -->
+        <img src="Sem título.png" alt="Ilustração do Curupira" width="400" height="400">
+        <!-- Os status de combate -->
+        <ul>
+            <li>Força Cima: 8</li>
+            <li>Força Direita: 6</li>
+        </ul>
+        <!-- CÉREBRO DO JOGO -->
+        <script>
+            // 1. O Computador precisa enxergar as cartas. Vamos selecioná-las!
+            const todasAsCartas = document.querySelectorAll('.carta');
+
+            // 2. Vamos colocar um "Ouvido" em cada carta da mesa.
+            todasAsCartas.forEach(carta => {
+                    // ... seu código antigo que extrai os dados (cartaDado) e cria a div (cartaElemento) está aqui em cima ...
+    
+    // 1. A PERMISSÃO DE ARRASTE
+    // Dizemos ao HTML: "Ei, esta div não é estática, ela pode ser segurada e puxada pelo mouse!"
+    cartaElemento.setAttribute('draggable', 'true');
+
+    // 2. O QUE ACONTECE NO EXATO MILISSEGUNDO EM QUE EU COMEÇO A PUXAR? (dragstart)
+    cartaElemento.addEventListener('dragstart', (evento) => {
+        // Colocamos uma classe CSS para mudar o visual da carta que ficou na mão enquanto o "fantasma" dela voa.
+        cartaElemento.classList.add('segurando');
+        
+        // A Mochila do Navegador: O 'dataTransfer' é uma bolsinha invisível.
+        // Guardamos nela a "forca" da carta para que o tabuleiro saiba quem está caindo nele mais tarde.
+        evento.dataTransfer.setData('text/plain', cartaDado.forca);
+    });
+
+    // 3. O QUE ACONTECE QUANDO EU SOLTO O BOTÃO DO MOUSE? (dragend)
+    cartaElemento.addEventListener('dragend', () => {
+        // A carta caiu. Tiramos a classe CSS para ela voltar a ficar com a cor normal.
+        cartaElemento.classList.remove('segurando');
+    });
+
+    // 4. COLOCANDO NA MESA
+    // O seu appendChild antigo já estava aqui no final, não apague ele!
+    maoAliado.appendChild(cartaElemento)
+                carta.addEventListener('click', () => {
+                    const bancoDeCartasAliadas = [
+                        { id: 1, nome: "Urso Alpha", forca: 8, img: "https://placebear.com/200/300" },
+                        { id: 2, nome: "Urso Beta", forca: 9, img: "https://placebear.com/200/301" },
+                        { id: 3, nome: "Urso Charlie", forca: 5, img: "https://placebear.com/200/302" },
+                        { id: 4, nome: "Urso Delta", forca: 6, img: "https://placebear.com/200/303" },
+                        { id: 5, nome: "Urso Echo", forca: 7, img: "https://placebear.com/200/304" }
+                    ];
+                    const maoAliado = document.querySelector('.mao-aliado');
+
+                    // O JavaScript vai ler o Banco de Dados e criar as cartas
+                    bancoDeCartasAliadas.forEach(cartaDado => {
+                        let cartaElemento = document.createElement('div');
+                        cartaElemento.classList.add('carta');
+                        cartaElemento.style.backgroundImage = `url(${cartaDado.img})`;
+
+                        // Adiciona o alerta de volta
+                        cartaElemento.addEventListener('click', () => {
+                            alert("Você clicou na carta: " + cartaDado.nome + " com força " + cartaDado.forca);
+                        });
+
+                        maoAliado.appendChild(cartaElemento);
+                    });
+                });
+            });
+            // Primeiro, capturamos todos os 9 buracos da mesa (tudo que tem a classe .slot)
+const slotsMesa = document.querySelectorAll('.slot');
+
+// Agora usamos o forEach para aplicar as mesmas regras magnéticas em todos os 9 buracos:
+slotsMesa.forEach(slot => {
+    
+    // 1. O VOO RASANTE (dragover)
+    // O que acontece quando a carta está SOBREVOANDO o buraco?
+    slot.addEventListener('dragover', (evento) => {
+        // MÁGICA DE HACKER: O preventDefault() cancela o bloqueio natural do navegador.
+        // Sem essa linha, o navegador diz "Não!" e a carta quica de volta pra mão.
+        evento.preventDefault(); 
+        
+        // Efeito visual de ímã: Acendemos o buraco de verde avisando o jogador: "PODE SOLTAR!"
+        slot.style.backgroundColor = '#4CAF50'; 
+    });
+
+    // 2. A DESISTÊNCIA (dragleave)
+    // O que acontece quando o jogador passa a carta por cima, mas desiste e tira o mouse?
+    slot.addEventListener('dragleave', () => {
+        // Se a carta saiu de cima, apagamos a luz verde e devolvemos a cor original do buraco.
+        slot.style.backgroundColor = '#1b263b'; 
+    });
+
+    // 3. A TRANSFERÊNCIA DE MATÉRIA (O Pouso / drop)
+    // O que acontece no exato milissegundo em que o botão do mouse é solto?
+    slot.addEventListener('drop', (evento) => {
+        // Novamente, impedimos o navegador de tentar abrir a carta como se fosse um link.
+        evento.preventDefault();
+        
+        // A carta pousou. Desligamos a luz verde do buraco.
+        slot.style.backgroundColor = '#1b263b';
+        
+        // COMO ACHAMOS A CARTA CERTA?
+        // Simples: o JavaScript procura no HTML quem é a ÚNICA carta que está voando 
+        // (a que ganhou a classe .segurando no Passo 9)
+        const cartaSegurada = document.querySelector('.segurando');
+        
+        // REGRA DE OURO DA ENGENHARIA DE JOGOS: 
+        // Não podemos colocar duas cartas no mesmo buraco. 
+        // O "if" abaixo verifica: "Este buraco tem zero filhos (está vazio)?"
+        if(slot.children.length === 0) {
+            // Se estiver vazio, usamos o appendChild para MOVER a carta da mão para o tabuleiro.
+            // O appendChild não clona a carta, ele literalmente teleporta o elemento HTML.
+            slot.appendChild(cartaSegurada);
+            
+            // TRAVA DE SEGURANÇA: Uma vez jogada, a carta está fixada.
+            // Tiramos a permissão de arraste para o jogador não roubar e puxar a carta de volta!
+            cartaSegurada.setAttribute('draggable', 'false');
+        }
+    });
+});
+        </script>
+</body>
+
+</html>
